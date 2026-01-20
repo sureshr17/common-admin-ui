@@ -1,0 +1,38 @@
+.dashboard-container {
+  background: #fcfcf7;
+}
+// .side-bar {
+//   border-radius: 8px;
+//   padding: 16px 0;
+//   min-height: 100vh;
+//   padding-top: 20px;
+//   margin-left: 0;
+// }
+
+// .side-bar .nav-link {
+//   color: grey;
+//   background: transparent;
+//   border-radius: 4px;
+//   margin: 00px 8px;
+//   transition: background 0.2s, color 0.2s;
+// }
+
+// .side-bar .nav-link.active,
+// .side-bar .nav-link:hover {
+//   background: #74c7b6;
+//   color: #fff;
+//   width: auto;
+// }
+
+.btn-toggle-nav .p-2 {
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-toggle-nav .p-2:hover {
+  background-color: lightgray;
+  color: #fff;
+  border-radius: 5px;
+}
+
+
+

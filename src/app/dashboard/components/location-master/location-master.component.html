@@ -1,0 +1,113 @@
+<div class="container ">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="p-4 rounded-3 mb-3 box-shadow-sm bg-light">
+                <p><strong>Location Category Details</strong></p>
+                <div class="mb-4 w-50">
+                    <form [formGroup]="locationForm" (ngSubmit)="onSubmit()">
+                        <div class="mb-3">
+                            <label for="state" class="form-label">
+                                State <span style="color: red">*</span>
+                            </label>
+                            <select id="state" class="form-select form-select-sm" formControlName="state">
+                                <option value="">Select State</option>
+                                <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+                            </select>
+                            <div *ngIf="locationForm.get('state')?.touched && locationForm.get('state')?.invalid" class="text-danger">
+                                State is required.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="branchCode" class="form-label">
+                                Branch Code <span style="color: red">*</span>
+                            </label>
+                            <input type="text" id="branchCode" class="form-control form-control-sm"
+                                formControlName="branchCode" />
+                            <div *ngIf="locationForm.get('branchCode')?.touched && locationForm.get('branchCode')?.invalid" class="text-danger">
+                                Branch Code is required.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="branchDescription" class="form-label">
+                                Branch Description <span style="color: red">*</span>
+                            </label>
+                            <input type="text" id="branchDescription" class="form-control form-control-sm"
+                                formControlName="branchDescription" />
+                            <div *ngIf="locationForm.get('branchDescription')?.touched && locationForm.get('branchDescription')?.invalid" class="text-danger">
+                                Branch Description is required.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="address1" class="form-label">Address 1</label>
+                            <input type="text" id="address1" class="form-control form-control-sm"
+                                formControlName="address1" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="address2" class="form-label">Address 2</label>
+                            <input type="text" id="address2" class="form-control form-control-sm"
+                                formControlName="address2" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="city" class="form-label">City</label>
+                            <select id="city" class="form-select form-select-sm" formControlName="city">
+                                <option value="">Select City</option>
+                                <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="state2" class="form-label">State</label>
+                            <select id="state2" class="form-select form-select-sm" formControlName="state2">
+                                <option value="">Select State</option>
+                                <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" id="country" class="form-control form-control-sm"
+                                formControlName="country" value="India" readonly />
+                        </div>
+                        <div class="mb-3">
+                            <label for="pin" class="form-label">Pin</label>
+                            <input type="number" id="pin" class="form-control form-control-sm" formControlName="pin" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="telephone" class="form-label">Telephone</label>
+                            <input type="number" id="telephone" class="form-control form-control-sm"
+                                formControlName="telephone" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="mobile" class="form-label">Mobile</label>
+                            <input type="number" id="mobile" class="form-control form-control-sm"
+                                formControlName="mobile" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" class="form-control form-control-sm"
+                                formControlName="email" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="website" class="form-label">Website</label>
+                            <input type="text" id="website" class="form-control form-control-sm"
+                                formControlName="website" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="landmark" class="form-label">Landmark</label>
+                            <input type="text" id="landmark" class="form-control form-control-sm"
+                                formControlName="landmark" />
+                        </div>
+                        <div class="form-check mb-2">
+                            <input type="checkbox" id="operationLocation" class="form-check-input"
+                                formControlName="operationLocation" />
+                            <label for="operationLocation" class="form-check-label">Operation Location</label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input type="checkbox" id="active" class="form-check-input" formControlName="active" />
+                            <label for="active" class="form-check-label">Active</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

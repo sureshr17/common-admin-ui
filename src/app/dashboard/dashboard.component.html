@@ -1,0 +1,33 @@
+<div>
+    <app-navbar></app-navbar>
+</div>
+<div class="container-fluid">
+    <div class="row dashboard-container">
+        <div class="col-lg-2 bg-light">
+            <ul class="list-unstyled p-0">
+                <li class="mb-1" *ngFor="let mainMenu of menuItems; let i = index">
+                    <button class="btn btn-toggle d-inline-flex align-items-center rounded border-0"
+                        [attr.aria-expanded]="expandedIndex === i"
+                        [ngClass]="{'active': activeMenuIndex === i}"
+                        (click)="toggleMenu(i)">
+                        {{ mainMenu.name }}
+                    </button>
+                    <div class="collapse" [class.show]="expandedIndex === i">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ps-4">
+                            <li class="p-2" *ngFor="let subMenu of mainMenu.subMenus; let j = index">
+                                <a class="link-body-emphasis d-inline-flex text-decoration-none rounded"
+                                   [ngClass]="{'active': activeMenuIndex === i && activeSubMenuIndex === j}"
+                                   (click)="selectSubMenu(i, j, subMenu.link)">
+                                    {{ subMenu.name }}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="col-lg-10">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
